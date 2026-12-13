@@ -9,4 +9,4 @@ Neste trabalho foi nos pedido fazer o teste de aferição dado na prática 7, pa
 
 
 ## Link de resultados 
-* [Teste de Aferição](Tpc_7/teste_de_aferição.ipynb)
+* [Teste de Aferição](https://github.com/inesarodrigues/ATP2026/blob/main/Tpc_7/teste_de_aferi%C3%A7%C3%A3o.ipynb)
