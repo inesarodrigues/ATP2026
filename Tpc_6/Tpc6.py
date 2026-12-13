@@ -1,5 +1,7 @@
 correr=True
 
+import matplotlib.pyplot as plt
+
 tabMeteo1=[]
 
 n=int(input("Quantos dias tem a sua lista:"))
@@ -70,6 +72,45 @@ def maxChuva(tabMeteo):
 
     return (max_data, max)
 
+def diasChuvosos(tabMeteo, p):
+    return [(data, prec) for data, tmin, tmax, prec in tabMeteo if prec > p]
+
+def maxPeriodoCalor(tabMeteo, p):
+    maior = 0
+    atual = 0
+    for registo in tabMeteo:
+        data, tmin, tmax, prec = registo
+        if prec < p:
+            atual += 1
+            if atual > maior:
+                maior = atual
+            else:
+                atual = 0
+    return maior
+
+def grafTabMeteo(t):
+    y_min = [TempMin for Data,TempMin,*_ in t]
+    y_max = [TempMax for Data,TempMin,TempMax, *_ in t]
+    y_prec = [p for Data, TempMin, TempMax, p in t]
+    x = [f"{Data[0]}-{Data[1]}-{Data[2]}"for Data in t]
+
+
+    plt.plot(x, y_min, color="blue", marker="o", label="Temperatura mínima ºC")
+    plt.plot(x, y_max, color="red", marker="o", label="Temperatura máxima ºC")
+    plt.title("Tabela metereológica")
+    plt.legend()
+    plt.grid()
+    plt.show()
+
+
+    plt.bar(x,y_prec, color="c", label = "Precepitação(mm)")
+    plt.xticks(rotation=45)
+    plt.grid()
+    plt.legend()
+    plt.show()
+
+    return
+
 while correr:
     print("1: Calcula a média da temperatura.")
     print("2: Guardar dados num ficheiro.")
@@ -77,9 +118,9 @@ while correr:
     print("4: Calcular Temperatura Mínima.")
     print("5: Calcular Amplitude.")
     print("6: Calcular Precipitação Máxima.")
-    print("7:")
-    print("8:")
-    print("9:")
+    print("7: Dias com precipitação superior a um limite.")
+    print("8: Maior sequência de dias com precipitação abaixo de um limite.")
+    print("9: Fazer um gráfico de temperatura máxima, mínima e de precipitação.")
     print("0: Sair da aplicação")
     op = int(input("Opção:"))
 
@@ -102,7 +143,21 @@ while correr:
 
     elif op == 6:
          print(maxChuva(tabMeteo1))
+
+    elif op == 7:
+        limite = float(input("Limite de precipitação: "))
+        print(diasChuvosos(tabMeteo1, limite))
+    
+    elif op == 8:
+        limite = float(input("Limite de precipitação: "))
+        print(maxPeriodoCalor(tabMeteo1, limite))
+
+    elif op == 9:
+         print(grafTabMeteo(tabMeteo1))
          
     elif op == 0:
         print("Fim da aplicação.")
         correr = False
+
+    else: 
+        print("Opção inválida")
